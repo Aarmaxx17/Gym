@@ -1,0 +1,35 @@
+{% extends 'Members/base.html' %}
+{% block content %}
+<div class="card animate-card mx-auto" style="max-width: 540px;">
+    <div class="card-header bg-white py-4 px-4 border-bottom d-flex align-items-center">
+        <span class="badge rounded-3 p-2 me-3" style="background: #ecfdf5; color: #059669;">
+            <i class="bi bi-person-vcard fs-5"></i>
+        </span>
+        <div>
+            <h4 class="mb-0 fw-bold text-dark">{{ title }}</h4>
+            <small class="text-muted">Enter member details and select a membership plan</small>
+        </div>
+    </div>
+    <div class="card-body p-4">
+        <form method="POST">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-dark small">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <div class="d-flex align-items-center pt-3 border-top mt-4">
+                <a href="{% url 'member_list' %}" class="btn btn-light border rounded-pill px-4 btn-action">Cancel</a>
+                <button type="submit" class="btn btn-glow rounded-pill px-4 ms-auto fw-semibold">
+                    <i class="bi bi-check2-circle me-1"></i> Save Member
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
