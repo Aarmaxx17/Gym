@@ -2,14 +2,14 @@
   "version": 2,
   "builds": [
     {
-      "src": "Members_api/wsgi.py",
+      "src": "gym_management/wsgi.py",
       "use": "@vercel/python"
     }
   ],
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "Members_api/wsgi.py"
+      "dest": "gym_management/wsgi.py"
     }
   ]
 }
