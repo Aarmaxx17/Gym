@@ -1,15 +1,9 @@
 {
-  "version": 2,
-  "builds": [
+  "rewrites": [
     {
-      "src": "gym_management/wsgi.py",
-      "use": "@vercel/python"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "gym_management/wsgi.py"
+      "source": "/(.*)",
+      "destination": "/gym_management/wsgi.py"
     }
   ]
 }
+
